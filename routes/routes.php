@@ -139,5 +139,16 @@ $route->get('test/vendedores', 'Api\TesteController@vendedores');
 # ----- # ----- CadastroExternoController --------------------------------
 $route->get('criarConta/index', 'CadastroExternoController@index');
 
+# ----- Public Shop Routes --------------------------------
+$route->get('loja', 'ShopController@index');
+$route->get('produto/{id}', 'ShopController@show');
+$route->get('carrinho', 'CartController@index');
+$route->post('carrinho/adicionar/{id}', 'CartController@add');
+$route->post('carrinho/remover/{id}', 'CartController@remove');
+$route->post('carrinho/atualizar', 'CartController@update');
+$route->get('checkout', 'CheckoutController@index');
+$route->post('checkout/processar', 'CheckoutController@process');
+$route->get('pedido/sucesso/{id}', 'CheckoutController@success');
+
 # Router run
 $route->run();
